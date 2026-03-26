@@ -1,0 +1,269 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Trinity Bilingual School{% endblock %}</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        trinityRed: '#E53935',
+                        trinityDark: '#1a1a1a',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-50 flex flex-col min-h-screen">
+
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-24">
+                
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <img class="h-16 w-auto" src="{% static 'img/escudo.png' %}" alt="Trinity Bilingual School Logo">
+                    <div class="hidden sm:block text-trinityDark">
+                        <h1 class="font-bold text-xl leading-tight">TRINITY</h1>
+                        <p class="text-xs tracking-widest text-gray-500 uppercase">Bilingual School</p>
+                    </div>
+                </div>
+
+                <div class="hidden md:flex space-x-6 items-center text-sm lg:text-base relative z-50">
+    
+                    <a href="{% url 'inicio:home' %}" class="text-gray-600 hover:text-trinityRed font-medium transition duration-200">Inicio</a>
+
+                    <div class="relative group/menu py-6">
+                        <button class="flex items-center gap-1 text-gray-600 group-hover/menu:text-trinityRed font-medium transition cursor-default">
+                            Nosotros <svg class="w-4 h-4 transition-transform group-hover/menu:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="absolute left-0 top-full hidden group-hover/menu:block w-64 bg-white shadow-xl border-t-4 border-trinityRed py-2">
+                            
+                            <div class="relative group/sub">
+                                <button class="w-full flex justify-between items-center px-4 py-2 text-gray-700 hover:bg-gray-50 hover:text-trinityRed transition">
+                                    Enfoque institucional <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                                </button>
+                                <div class="absolute left-full top-0 hidden group-hover/sub:block w-56 bg-white shadow-xl border-l-4 border-trinityRed py-2">
+                                    <a href="{% url 'inicio:mision_vision' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 hover:text-trinityRed transition">Misión y Visión</a>
+                                    <a href="{% url 'inicio:himno' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 hover:text-trinityRed transition">Himno</a>
+                                    <a href="{% url 'inicio:manual_convivencia' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 hover:text-trinityRed transition">Manual de Convivencia</a>
+                                    <a href="{% url 'inicio:simbolos' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 hover:text-trinityRed transition">Nuestros Símbolos e identidad</a>
+                                    <a href="{% url 'inicio:politicas' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 hover:text-trinityRed transition">Políticas</a>
+                                    <a href="{% url 'inicio:experiencias' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 hover:text-trinityRed transition">Experiencias</a>
+                                </div>
+                            </div>
+
+                            <a href="{% url 'inicio:modelo_pedagogico' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 hover:text-trinityRed transition">Modelo Pedagógico</a>
+                            <a href="{% url 'inicio:equipo_humano' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 hover:text-trinityRed transition">Nuestro Equipo Humano</a>
+                            <a href="{% url 'inicio:certificaciones' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 hover:text-trinityRed transition">Certificaciones y Membresías</a>
+                            <a href="{% url 'inicio:infraestructura' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 hover:text-trinityRed transition">Nuestra Infraestructura</a>
+                            <a href="{% url 'inicio:proceso_admision' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 hover:text-trinityRed transition">Proceso de Admisión</a>
+                        </div>
+                    </div>
+
+                    <div class="relative group/menu py-6">
+                        <button class="flex items-center gap-1 text-gray-600 group-hover/menu:text-trinityRed font-medium transition cursor-default">
+                            Vida Académica <svg class="w-4 h-4 transition-transform group-hover/menu:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="absolute left-0 top-full hidden group-hover/menu:block w-56 bg-white shadow-xl border-t-4 border-trinityRed py-2">
+                            <a href="{% url 'inicio:direccion_general' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 hover:text-trinityRed transition">Dirección General</a>
+                            <a href="{% url 'inicio:preescolar' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 hover:text-trinityRed transition">Nivel Preescolar</a>
+                            <a href="{% url 'inicio:primaria' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 hover:text-trinityRed transition">Nivel Primaria</a>
+                            <a href="{% url 'inicio:bachillerato' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 hover:text-trinityRed transition">Nivel Bachillerato</a>
+                            <a href="{% url 'inicio:cuadros_honor' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 hover:text-trinityRed transition">Cuadros de Honor</a>
+                        </div>
+                    </div>
+
+                    <div class="relative group/menu py-6">
+                        <button class="flex items-center gap-1 text-gray-600 group-hover/menu:text-trinityRed font-medium transition cursor-default">
+                            Vida Estudiantil <svg class="w-4 h-4 transition-transform group-hover/menu:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="absolute left-0 top-full hidden group-hover/menu:block w-56 bg-white shadow-xl border-t-4 border-trinityRed py-2">
+                            <a href="{% url 'inicio:perfil_alumno' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 hover:text-trinityRed transition">Perfil del Alumno</a>
+                            <a href="{% url 'inicio:plataformas_virtuales' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 hover:text-trinityRed transition">Plataformas Virtuales</a>
+                            <a href="{% url 'inicio:galeria' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 hover:text-trinityRed transition">Galería de Videos y Fotos</a>
+                        </div>
+                    </div>
+
+                    <div class="relative group/menu py-6">
+                        <button class="flex items-center gap-1 text-gray-600 group-hover/menu:text-trinityRed font-medium transition cursor-default">
+                            Nuestros Servicios <svg class="w-4 h-4 transition-transform group-hover/menu:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <div class="absolute left-0 top-full hidden group-hover/menu:block w-64 bg-white shadow-xl border-t-4 border-trinityRed py-2">
+                            <a href="{% url 'inicio:psicologia' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 hover:text-trinityRed transition">Departamento de Psicología</a>
+                            <a href="{% url 'inicio:enfermeria' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 hover:text-trinityRed transition">Enfermería</a>
+                            <a href="{% url 'inicio:fonoaudiologia' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 hover:text-trinityRed transition">Fonoaudiología</a>
+                            <a href="{% url 'inicio:pagos_virtuales' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 hover:text-trinityRed transition">Pagos Virtuales</a>
+                            <a href="{% url 'inicio:menu_escolar' %}" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 hover:text-trinityRed transition">Menú Escolar</a>
+                        </div>
+                    </div>
+
+                    <a href="{% url 'inicio:contacto' %}" class="text-gray-600 hover:text-trinityRed font-medium transition duration-200">Contacto</a>
+                    
+                    <div class="border-l border-gray-300 pl-4 flex gap-2 text-sm font-bold">
+                        <a href="#" class="text-trinityRed">EN</a>
+                        <span class="text-gray-300">|</span>
+                        <a href="#" class="text-gray-400 hover:text-trinityDark transition">ES</a>
+                    </div>
+                </div>
+
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-trinityDark focus:outline-none">
+                        <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 shadow-xl absolute w-full left-0 z-40">
+        <div class="px-4 pt-4 pb-8 space-y-4 max-h-[80vh] overflow-y-auto">
+            
+            <a href="{% url 'inicio:home' %}" class="block font-bold text-gray-800 text-sm tracking-wider uppercase mb-2 border-b border-gray-100 pb-2">Inicio</a>
+
+            <div>
+                <p class="font-bold text-trinityRed text-sm tracking-wider uppercase mb-2 border-b border-gray-100 pb-1 mt-2">Nosotros</p>
+                <div class="pl-2 space-y-2">
+                    <p class="text-gray-800 font-semibold text-sm py-1">Enfoque institucional</p>
+                    <div class="pl-4 space-y-1 mb-2 border-l-2 border-gray-100">
+                        <a href="{% url 'inicio:mision_vision' %}" class="block text-gray-600 text-sm py-1">Misión y Visión</a>
+                        <a href="{% url 'inicio:manual_convivencia' %}" class="block text-gray-600 text-sm py-1">Manual de Convivencia</a>
+                        <a href="{% url 'inicio:simbolos' %}" class="block text-gray-600 text-sm py-1">Nuestros Símbolos e identidad</a>
+                        <a href="{% url 'inicio:politicas' %}" class="block text-gray-600 text-sm py-1">Políticas</a>
+                        <a href="{% url 'inicio:experiencias' %}" class="block text-gray-600 text-sm py-1">Experiencias</a>
+                    </div>
+                    <a href="{% url 'inicio:modelo_pedagogico' %}" class="block text-gray-600 text-sm py-1">Modelo Pedagógico</a>
+                    <a href="{% url 'inicio:equipo_humano' %}" class="block text-gray-600 text-sm py-1">Nuestro Equipo Humano</a>
+                    <a href="{% url 'inicio:certificaciones' %}" class="block text-gray-600 text-sm py-1">Certificaciones y Membresías</a>
+                    <a href="{% url 'inicio:infraestructura' %}" class="block text-gray-600 text-sm py-1">Nuestra Infraestructura</a>
+                    <a href="{% url 'inicio:proceso_admision' %}" class="block text-gray-600 text-sm py-1">Proceso de Admisión</a>
+                </div>
+            </div>
+
+            <div>
+                <p class="font-bold text-trinityRed text-sm tracking-wider uppercase mb-2 border-b border-gray-100 pb-1 mt-4">Vida Académica</p>
+                <div class="pl-2 space-y-2">
+                    <a href="{% url 'inicio:direccion_general' %}" class="block text-gray-600 text-sm py-1">Dirección General</a>
+                    <a href="{% url 'inicio:preescolar' %}" class="block text-gray-600 text-sm py-1">Nivel Preescolar</a>
+                    <a href="{% url 'inicio:primaria' %}" class="block text-gray-600 text-sm py-1">Nivel Primaria</a>
+                    <a href="{% url 'inicio:bachillerato' %}" class="block text-gray-600 text-sm py-1">Nivel Bachillerato</a>
+                    <a href="{% url 'inicio:cuadros_honor' %}" class="block text-gray-600 text-sm py-1">Cuadros de Honor</a>
+                </div>
+            </div>
+
+            <div>
+                <p class="font-bold text-trinityRed text-sm tracking-wider uppercase mb-2 border-b border-gray-100 pb-1 mt-4">Vida Estudiantil</p>
+                <div class="pl-2 space-y-2">
+                    <a href="{% url 'inicio:perfil_alumno' %}" class="block text-gray-600 text-sm py-1">Perfil del Alumno</a>
+                    <a href="{% url 'inicio:plataformas_virtuales' %}" class="block text-gray-600 text-sm py-1">Plataformas Virtuales</a>
+                    <a href="{% url 'inicio:galeria' %}" class="block text-gray-600 text-sm py-1">Galería de Videos y Fotos</a>
+                </div>
+            </div>
+
+            <div>
+                <p class="font-bold text-trinityRed text-sm tracking-wider uppercase mb-2 border-b border-gray-100 pb-1 mt-4">Nuestros Servicios</p>
+                <div class="pl-2 space-y-2">
+                    <a href="{% url 'inicio:psicologia' %}" class="block text-gray-600 text-sm py-1">Departamento de Psicología</a>
+                    <a href="{% url 'inicio:enfermeria' %}" class="block text-gray-600 text-sm py-1">Enfermería</a>
+                    <a href="{% url 'inicio:fonoaudiologia' %}" class="block text-gray-600 text-sm py-1">Fonoaudiología</a>
+                    <a href="{% url 'inicio:pagos_virtuales' %}" class="block text-gray-600 text-sm py-1">Pagos Virtuales</a>
+                    <a href="{% url 'inicio:menu_escolar' %}" class="block text-gray-600 text-sm py-1">Menú Escolar</a>
+                </div>
+            </div>
+
+            <a href="{% url 'inicio:contacto' %}" class="block font-bold text-gray-800 text-sm tracking-wider uppercase mb-2 border-b border-gray-100 pb-2 mt-4">Contacto</a>
+            
+            <div class="flex gap-4 pt-2 border-t border-gray-100 mt-4">
+                <a href="#" class="text-trinityRed font-bold text-sm">EN</a>
+                <span class="text-gray-300">|</span>
+                <a href="#" class="text-gray-500 hover:text-trinityDark transition text-sm">ES</a>
+            </div>
+
+        </div>
+    </div>
+    <main class="flex-grow">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="bg-trinityDark text-white mt-16 pt-12 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
+            
+            <div class="col-span-1 md:col-span-1">
+                <img class="h-20 w-auto mb-4 bg-white p-2 rounded-lg" src="{% static 'img/escudo.png' %}" alt="Trinity Logo">
+                <p class="text-trinityRed font-bold text-lg mb-2">Passion, Endurance <br>and Strength</p>
+                <p class="text-gray-400 text-sm">Formando líderes bilingües con excelencia académica y valores humanos.</p>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-semibold border-b border-gray-700 pb-2 mb-4">Quick Links</h3>
+                <ul class="space-y-3 text-sm text-gray-300">
+                    <li><a href="#" class="hover:text-white transition">Portal Estudiantil / Notas</a></li>
+                    <li><a href="#" class="hover:text-white transition">Cronograma Académico</a></li>
+                    <li><a href="#" class="hover:text-white transition">Circulares y Reglamentos</a></li>
+                    <li><a href="#" class="hover:text-white transition">Robótica e Informática</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-semibold border-b border-gray-700 pb-2 mb-4">Contact Us</h3>
+                <ul class="space-y-3 text-sm text-gray-300">
+                    <li class="flex items-start gap-2">
+                        <span>📍</span> 
+                        <span>Riohacha, La Guajira<br>Colombia</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span>📞</span> 
+                        <span>+57 (XXX) XXX-XXXX</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span>✉️</span> 
+                        <span>admisiones@trinitybilingual.edu.co</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-semibold border-b border-gray-700 pb-2 mb-4">Follow Us</h3>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.362-.2 6.78-2.618 6.98-6.98.058-1.28.072-1.689.072-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.88z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="border-t border-gray-800 mt-8 pt-6 text-center text-xs text-gray-500">
+            <p>&copy; 2026 Trinity Bilingual School. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+        });
+    </script>
+
+</body>
+</html>

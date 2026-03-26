@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ titulo }} | Trinity Bilingual School{% endblock %}
+
+{% block content %}
+<div class="bg-trinityDark text-white py-12 md:py-16 border-t-4 border-trinityRed">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h1 class="text-3xl md:text-5xl font-bold tracking-tight">{{ titulo }}</h1>
+        
+        <div class="mt-4 flex items-center text-sm text-gray-400">
+            <a href="{% url 'inicio:home' %}" class="hover:text-white transition">Inicio</a>
+            <span class="mx-2">/</span>
+            <span class="text-trinityRed">{{ titulo }}</span>
+        </div>
+    </div>
+</div>
+
+<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+    {% if contenido %}
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-8 md:p-12 text-center">
+            
+            <div class="text-gray-700 leading-loose text-lg">
+                {{ contenido.letra|safe|linebreaks }}
+            </div>
+
+            {% if contenido.url_video %}
+            <div class="mt-10 pt-8 border-t border-gray-100">
+                <a href="{{ contenido.url_video }}" target="_blank" class="inline-flex items-center px-6 py-3 bg-trinityRed text-white font-medium rounded-lg hover:bg-red-700 transition">
+                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>
+                    Escuchar Himno
+                </a>
+            </div>
+            {% endif %}
+            
+        </div>
+    {% else %}
+        <div class="text-center text-gray-500 py-10 bg-white rounded-xl shadow-sm border border-gray-100 p-8">
+            <p>La letra del himno aún no ha sido cargada en el panel de administración.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

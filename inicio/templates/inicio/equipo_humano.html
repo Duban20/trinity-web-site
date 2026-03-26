@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ titulo }} | Trinity Bilingual School{% endblock %}
+
+{% block content %}
+<div class="bg-trinityDark text-white py-12 border-t-4 border-trinityRed">
+    <div class="max-w-7xl mx-auto px-4">
+        <h1 class="text-3xl md:text-5xl font-bold">{{ titulo }}</h1>
+        <div class="mt-4 flex items-center text-sm text-gray-400">
+            <a href="{% url 'inicio:home' %}" class="hover:text-white">Inicio</a>
+            <span class="mx-2">/</span>
+            <span class="text-trinityRed">{{ titulo }}</span>
+        </div>
+    </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-4 py-16">
+    {% if integrantes %}
+        
+        {# Agrupamos los integrantes por el campo 'get_categoria_display' (el nombre legible) #}
+        {% regroup integrantes by get_categoria_display as equipo_seccionado %}
+
+        {% for seccion in equipo_seccionado %}
+            <div class="mb-20">
+                <div class="flex items-center mb-10">
+                    <h2 class="text-2xl md:text-3xl font-bold text-trinityDark mr-4">{{ seccion.grouper }}</h2>
+                    <div class="flex-grow h-1 bg-gray-100 rounded-full">
+                        <div class="w-24 h-full bg-trinityRed rounded-full"></div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    {% for persona in seccion.list %}
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-lg transition-all transform hover:-translate-y-1">
+                            <div class="aspect-square bg-gray-50 overflow-hidden">
+                                {% if persona.foto %}
+                                    <img src="{{ persona.foto.url }}" alt="{{ persona.nombre }}" class="w-full h-full object-cover">
+                                {% else %}
+                                    <div class="w-full h-full flex items-center justify-center text-gray-300">
+                                        <svg class="w-20 h-20" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path></svg>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            
+                            <div class="p-6 text-center">
+                                <h3 class="text-lg font-bold text-gray-900 leading-tight">{{ persona.nombre }}</h3>
+                                <p class="text-trinityRed font-medium text-sm mt-1">{{ persona.cargo }}</p>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endfor %}
+
+    {% else %}
+        <div class="text-center py-20 bg-gray-50 rounded-2xl border-2 border-dashed border-gray-200">
+            <p class="text-gray-500 text-lg">Aún no se han registrado integrantes en el equipo.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

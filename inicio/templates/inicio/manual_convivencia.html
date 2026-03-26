@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ titulo }} | Trinity Bilingual School{% endblock %}
+
+{% block content %}
+<div class="bg-trinityDark text-white py-12 md:py-16 border-t-4 border-trinityRed">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h1 class="text-3xl md:text-5xl font-bold tracking-tight">{{ titulo }}</h1>
+        
+        <div class="mt-4 flex items-center text-sm text-gray-400">
+            <a href="{% url 'inicio:home' %}" class="hover:text-white transition">Inicio</a>
+            <span class="mx-2">/</span>
+            <span class="text-trinityRed">{{ titulo }}</span>
+        </div>
+    </div>
+</div>
+
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+    {% if contenido %}
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-8 md:p-12 text-center">
+            
+            <div class="w-20 h-20 bg-red-50 text-trinityRed rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                </svg>
+            </div>
+
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">{{ contenido.titulo }}</h2>
+            
+            {% if contenido.descripcion %}
+                <p class="text-gray-600 text-lg mb-10 max-w-2xl mx-auto leading-relaxed">
+                    {{ contenido.descripcion|linebreaksbr }}
+                </p>
+            {% endif %}
+
+            {% if contenido.archivo_pdf %}
+                <a href="{{ contenido.archivo_pdf.url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-8 py-4 bg-trinityRed text-white font-bold rounded-lg hover:bg-red-700 transition shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                    <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                    </svg>
+                    Descargar / Ver PDF
+                </a>
+            {% else %}
+                <p class="text-red-500 font-medium mt-4">El archivo PDF aún no ha sido adjuntado.</p>
+            {% endif %}
+
+        </div>
+    {% else %}
+        <div class="text-center text-gray-500 py-10 bg-white rounded-xl shadow-sm border border-gray-100 p-8">
+            <p>El Manual de Convivencia aún no ha sido cargado en el panel de administración.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

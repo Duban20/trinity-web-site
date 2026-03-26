@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ titulo }} | Trinity Bilingual School{% endblock %}
+
+{% block content %}
+<div class="bg-trinityDark text-white py-12 border-t-4 border-trinityRed">
+    <div class="max-w-7xl mx-auto px-4">
+        <h1 class="text-3xl md:text-5xl font-bold">{{ titulo }}</h1>
+        <div class="mt-4 flex items-center text-sm text-gray-400">
+            <a href="{% url 'inicio:home' %}" class="hover:text-white transition">Inicio</a>
+            <span class="mx-2">/</span>
+            <span class="text-trinityRed">{{ titulo }}</span>
+        </div>
+    </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-4 py-16 md:py-24">
+    
+    <div class="text-center mb-16 max-w-3xl mx-auto">
+        <h2 class="text-3xl font-bold text-gray-800 mb-4">Espacios diseñados para el aprendizaje</h2>
+        <p class="text-gray-600 text-lg">
+            Contamos con instalaciones modernas, seguras y equipadas para garantizar el desarrollo integral, académico y deportivo de nuestros estudiantes.
+        </p>
+    </div>
+
+    {% if instalaciones %}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for espacio in instalaciones %}
+                <div class="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100 group">
+                    
+                    <div class="relative h-64 overflow-hidden bg-gray-200">
+                        {% if espacio.imagen %}
+                            <img src="{{ espacio.imagen.url }}" alt="{{ espacio.nombre }}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        {% else %}
+                            <div class="w-full h-full flex items-center justify-center text-gray-400">
+                                <svg class="w-16 h-16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd"></path></svg>
+                            </div>
+                        {% endif %}
+                        
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-trinityDark mb-2">{{ espacio.nombre }}</h3>
+                        {% if espacio.descripcion %}
+                            <p class="text-gray-600 text-sm leading-relaxed">
+                                {{ espacio.descripcion|linebreaksbr }}
+                            </p>
+                        {% endif %}
+                    </div>
+
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="text-center py-16 bg-white rounded-xl border border-gray-100 shadow-sm">
+            <p class="text-gray-500 text-lg">Aún no se han registrado instalaciones en el panel de administración.</p>
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}

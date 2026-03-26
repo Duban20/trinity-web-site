@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ titulo }} | Trinity Bilingual School{% endblock %}
+
+{% block content %}
+<div class="bg-trinityDark text-white py-12 md:py-16 border-t-4 border-trinityRed">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h1 class="text-3xl md:text-5xl font-bold tracking-tight">{{ titulo }}</h1>
+
+        <div class="mt-4 flex items-center text-sm text-gray-400">
+            <a href="{% url 'inicio:home' %}" class="hover:text-white transition">Inicio</a>
+            <span class="mx-2">/</span>
+            <span class="text-trinityRed">{{ titulo }}</span>
+        </div>
+        
+    </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+    {% if contenido %}
+        <div class="grid md:grid-cols-2 gap-12">
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-8">
+                <h2 class="text-3xl font-bold text-trinityRed mb-4">Mission</h2>
+                <p class="text-gray-700 leading-relaxed">
+                    {{ contenido.mision_texto|linebreaks }}
+                </p>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-8">
+                <h2 class="text-3xl font-bold text-trinityDark mb-4">Vision</h2>
+                <p class="text-gray-700 leading-relaxed">
+                    {{ contenido.vision_texto|linebreaks }}
+                </p>
+            </div>
+        </div>
+    {% else %}
+        <div class="text-center text-gray-500 py-10">
+            <p>El contenido de Misión y Visión aún no ha sido cargado en el panel de administración.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
